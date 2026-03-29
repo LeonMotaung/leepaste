@@ -1,0 +1,73 @@
+{
+  "name": "tracecode",
+  "displayName": "TraceCode",
+  "description": "Queue copied snippets and rehearse them with ghost text.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./extension.js",
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "teaching",
+    "nodejs",
+    "education",
+    "ghost-text",
+    "typing"
+  ],
+  "activationEvents": [
+    "onCommand:tracecode.copyToQueue",
+    "onCommand:tracecode.pasteNext",
+    "onCommand:tracecode.clearQueue"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tracecode.copyToQueue",
+        "title": "TraceCode: Copy Selection to Queue"
+      },
+      {
+        "command": "tracecode.pasteNext",
+        "title": "TraceCode: Ghost Paste Next"
+      },
+      {
+        "command": "tracecode.clearQueue",
+        "title": "TraceCode: Clear Queue"
+      }
+    ],
+    "configuration": {
+      "title": "TraceCode",
+      "properties": {
+        "tracecode.ghostTextOpacity": {
+          "type": "number",
+          "default": 0.45,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Opacity for TraceCode ghost text decorations."
+        },
+        "tracecode.previewMaxChars": {
+          "type": "number",
+          "default": 80,
+          "minimum": 10,
+          "description": "Maximum number of characters to show in the inline ghost preview."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "tracecode.copyToQueue",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c",
+        "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "tracecode.pasteNext",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorTextFocus && !editorReadonly"
+      }
+    ]
+  }
+}
